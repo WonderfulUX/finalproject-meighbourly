@@ -54,15 +54,15 @@
       <form id="rsvp-form">
         <fieldset>
           <label for="name">Your name</label>
-          <input type="text" id="name" placeholder="John Smith" required autocomplete="fullName">
+          <input type="text" id="name" placeholder="John Smith" required autocomplete="name">
         </fieldset>
         <fieldset>
           <label for="email">Email</label>
           <input type="text" id="email" placeholder="john.smith@outlook.com" required autocomplete="email">
         </fieldset>
         <fieldset>
-          <label for="event-select">Select the event of your choice</label>
-          <select id="event-select"></select>
+          <label for="eventSelect">Select the event of your choice</label>
+          <select id="eventSelect"></select>
         </fieldset>
         <fieldset>
           <label for="message">Your message</label>
@@ -75,6 +75,7 @@
 
     <section id="recent">
       <h2>Recent RSVPs</h2>
+      <p class="no-rsvps">You don't have any RSVPs for now, once you'll register, they will populate in this section</p>
       <ul id="recent-list"></ul>
     </section>
 
@@ -89,7 +90,7 @@
     <p>&copy; Neighbourly Community Centre</p>
   </footer>
 
-  <script src="js/app.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 
 </html>

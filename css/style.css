@@ -10,6 +10,10 @@ html {
   scroll-behavior: smooth;
 }
 
+ul {
+  list-style: none;
+}
+
 fieldset {
   border: none;
   margin-bottom: 4px;
@@ -223,7 +227,6 @@ h2 {
 }
 
 #recent-list li {
-  color: #999999;
   font-size: 14px;
 }
 
@@ -260,6 +263,29 @@ h2 {
 
 .nav-backdrop {
   background: #00000000;
+}
+
+.no-rsvps {
+  color: #d9aa1c;
+  background: #e6bc4110;
+  padding: 20px;
+  border-left: 4px solid;
+  margin-bottom: 20px;
+
+}
+
+.no-rsvps.dnone {
+  display: none;
+}
+
+#recent-list {
+  margin-bottom: 20px;
+}
+
+.rsvp-card {
+  background: #f1f1f1;
+  padding: 16px;
+  margin-bottom: 12px;
 }
 
 @media screen and (max-width:755px) {
