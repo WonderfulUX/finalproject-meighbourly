@@ -258,6 +258,10 @@ h2 {
   overflow: hidden;
 }
 
+.nav-backdrop {
+  background: #00000000;
+}
+
 @media screen and (max-width:755px) {
   .container {
     width: fit-content;
