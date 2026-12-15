@@ -63,11 +63,11 @@ function goToRsvp(id) {
 }
 
 // search
-document.getElementById('search').addEventListener('input', function () {
+document.getElementById('search').addEventListener('keyup', function () {
   var term = document.getElementById('search').value;
   var results = [];
   for (var i = 0; i < events.length; i++) {
-    if (events[i].title.includes(term)) {
+    if (events[i].title.toLowerCase().includes(term.toLowerCase())) {
       results.push(events[i]);
     }
   }
@@ -167,16 +167,20 @@ function init() {
 }
 
 init();
+function handleMobileNavigationClicks() {
+  if (window.matchMedia("(width <= 650px)")) {
+    document.querySelectorAll('.nav-item').forEach(navElement => {
+      navElement.addEventListener('click', (e) => {
+        e.preventDefault()
+        togglemenu()
+        setTimeout(() => {
+          location.href = e.target.href
+        }, 650)
 
-if (window.matchMedia("(width <= 650px)")) {
-  document.querySelectorAll('.nav-item').forEach(navElement => {
-    navElement.addEventListener('click', (e) => {
-      e.preventDefault()
-      togglemenu()
-      setTimeout(() => {
-        location.href = e.target.href
-      }, 650)
-
-    })
-  });
+      })
+    });
+  }
 }
+
+window.addEventListener('resize', handleMobileNavigationClicks)
+window.addEventListener('load', handleMobileNavigationClicks)
