@@ -78,7 +78,6 @@ textarea {
 
 nav {
   display: flex;
-  gap: 30px;
 }
 
 .nav-item {
@@ -86,6 +85,8 @@ nav {
   color: #ffffff;
   font-size: 18px;
   cursor: pointer;
+  line-height: 60px;
+  padding: 0 20px;
 }
 
 .nav-item:hover {
