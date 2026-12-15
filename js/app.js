@@ -1,10 +1,6 @@
 // Neighbourly events app
 // v0.3 - last updated by contractor
 
-// TODO: move this somewhere safe before launch
-var NEWSLETTER_API_KEY = 'DEMO-KEY-not-real-123';
-console.log('newsletter key loaded', NEWSLETTER_API_KEY);
-
 var events = [];
 var rsvps = [];
 
@@ -82,7 +78,7 @@ document.getElementById('search').addEventListener('input', function () {
 var buttons = document.querySelectorAll('.filter-btn');
 for (var b = 0; b < buttons.length; b++) {
   buttons[b].addEventListener('click', function (e) {
-    var category = e.target.dataset.category;
+    var category = e.target.closest('.filter-btn').dataset.category;
     if (category == 'all') {
       renderEvents(events);
       return;
