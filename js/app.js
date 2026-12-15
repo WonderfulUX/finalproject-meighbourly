@@ -41,13 +41,15 @@ function renderEvents(list) {
       status = ev.spotsLeft + ' spots left';
     }
     container.innerHTML += `
-      <div class="card">
-        <h3>${ev.title}</h3>
-        <div class="event-meta">${ev.date} &middot; ${ev.location} &middot; ${ev.category}</div>
-        <p class="event-desc">${ev.description}</p>
-        <div class="spots">${status}</div>
-        <div class="rsvp-btn" onclick="goToRsvp(${ev.id})">RSVP</div>
-      </div>
+      <article class="card">
+        <a class="rsvp-card-link" href="#rsvp" onclick="goToRsvp(${ev.id})">
+          <h3>${ev.title}</h3>
+          <div class="event-meta">  ${ev.date} &middot; ${ev.location} &middot; ${ev.category}</div>
+          <p class="event-desc">${ev.description}</p>
+          <div class="spots">${status}</div>
+          <div class="rsvp-btn">RSVP</div>
+        </a>
+      </article>
     `;
   }
 }

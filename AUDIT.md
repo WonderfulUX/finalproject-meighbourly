@@ -85,21 +85,21 @@
 ## Data & async · security
 11. Unsecure request to an API with http.
     - Where: js/app.js, line 100.
-    - Evidence: Error loggued in the console when the application is deployed on Github pages.
+    - Evidence: Error logged in the console when the application is deployed on Github pages.
     - Who it affects: The weather feature on the page.
     - root cause: Fetch function argument is an url with a http protocol instead of https.
     - Severity: Low, the data is still retrieve and there's no sensitive information sent by the user.
 
 12. Type error when trying to display the fetch data.
     - Where: js/app.js, line 102.
-    - Evidence: Error loggued in the console "Uncaught (in promise) TypeError".
+    - Evidence: Error logged in the console "Uncaught (in promise) TypeError".
     - Who it affects: The weather section.
     - root cause: we are trying to display the results without waiting for the data to be retrieved, there should be another .then allowing to process the data first before trying to feed the html.
     - Severity: Low, it's is just not displaying the result, but it's not impacting the navigation whatsoever.
 
 13. API key displayed in the console.
     - Where: js/app.js, line 6.
-    - Evidence: "newsletter key loaded DEMO-KEY-not-real-123" loggued in the console.
+    - Evidence: "newsletter key loaded DEMO-KEY-not-real-123" logged in the console.
     - Who it affects: The security of the application.
     - root cause: The developer did not remove the console printing out the API key.
     - Severity: High, this is sensitive information that could be used by hackers.
@@ -110,4 +110,4 @@
     - Evidence: It cannot really be seen when using the application.
     - Who it affects: The future developer.
     - root cause: Only var used for variables, also all code is written in only one javascript file instead of breaking it down into multiple file with utility functions.
-    - Severity: Medium, just for the maintainabilty, and readability of the code, it would be better to make changes.
+    - Severity: Medium, just for the maintainability, and readability of the code, it would be better to make changes.
