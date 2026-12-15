@@ -23,15 +23,11 @@ textarea::placeholder {
   opacity: .5;
 }
 
-/* label {
-  font-size: 15px;
-  padding: 4px 10px;
-  position: absolute;
-  top: 0;
-  left: 0;
-  translate: 10px -50%;
-  background: white;
-} */
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
 
 /* Neighbourly - main styles */
 
@@ -101,7 +97,7 @@ nav {
 }
 
 .container {
-  width: 1100px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -122,6 +118,8 @@ h2 {
 }
 
 #filters {
+  display: flex;
+  gap: 10px;
   margin: 20px 0;
 }
 
@@ -130,7 +128,6 @@ h2 {
   border: 2px solid #2e7d6b;
   color: #2e7d6b;
   padding: 8px 16px;
-  margin-right: 8px;
   font-size: 14px;
   cursor: pointer;
 }
@@ -230,9 +227,13 @@ h2 {
   font-size: 14px;
 }
 
-.about-text {
-  color: #aaaaaa;
-  width: 700px;
+#about {
+  padding: 24px;
+  background: #e8f5f1;
+}
+
+#about h2 {
+  margin-top: 0;
 }
 
 #footer {
@@ -241,4 +242,138 @@ h2 {
   text-align: center;
   padding: 20px;
   margin-top: 40px;
+}
+
+#menu-toggle {
+  display: none;
+  width: 80px;
+  height: 60px;
+  color: #FFF;
+  font-size: 18px;
+  position: relative;
+  z-index: 3;
+}
+
+.locked {
+  overflow: hidden;
+}
+
+@media screen and (max-width:755px) {
+  .container {
+    width: fit-content;
+    padding: 20px 12px;
+  }
+
+  .card {
+    width: 290px;
+  }
+
+  #events {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 290px);
+    gap: 20px;
+    justify-content: center;
+  }
+
+  #header {
+    padding: 10px 12px;
+  }
+
+}
+
+@media screen and (max-width:650px) {
+  #menu-toggle {
+    display: unset;
+  }
+
+  .brand-label {
+    font-size: 24px;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .nav-backdrop {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    background: #000000CC;
+    display: none;
+    justify-content: flex-end;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .nav-backdrop.pop {
+    display: flex;
+  }
+
+  nav {
+    flex-direction: column;
+    width: 240px;
+    translate: 100% 0;
+    height: 100vh;
+    justify-content: center;
+    background: #2e7d6b;
+    transition: translate .8s cubic-bezier(0.075, 0.82, 0.165, 1);
+  }
+
+  .nav-item {
+    text-decoration: none;
+    padding-left: 30px;
+  }
+
+  nav.slideIn {
+    translate: 0 0;
+  }
+
+  fieldset,
+  #search,
+  .card {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  #filters,
+  #events-title,
+  h1,
+  h2 {
+    text-align: center;
+  }
+
+  #events {
+    grid-template-columns: 1fr;
+  }
+
+  #rsvp-form input,
+  #rsvp-form select,
+  #rsvp-form textarea {
+    width: 100%;
+  }
+
+  .submit {
+    max-width: 300px;
+    width: 100%;
+    display: block;
+    margin: 0 auto;
+  }
+
+  section:not(#about) {
+    margin-bottom: 80px;
+  }
+
+  #filters {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .container {
+    padding-inline: 8px;
+  }
 }

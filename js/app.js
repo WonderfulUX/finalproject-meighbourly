@@ -138,6 +138,32 @@ function renderRecent() {
   }
 }
 
+const menuBtn = document.getElementById('menu-toggle')
+const backdrop = document.querySelector('.nav-backdrop')
+const nav = document.querySelector('nav')
+
+menuBtn.addEventListener('click', togglemenu)
+backdrop.addEventListener('click', (e) => {
+  if (e.target.classList.contains('pop')) togglemenu()
+})
+
+function togglemenu() {
+  document.body.classList.toggle('locked')
+  if (backdrop.classList.contains('pop')) {
+    nav.classList.remove('slideIn')
+    setTimeout(() => {
+      backdrop.classList.remove('pop')
+    }, 300)
+  }
+  else {
+    backdrop.classList.add('pop')
+    setTimeout(() => {
+      nav.classList.add('slideIn')
+    }, 100)
+  }
+}
+
+
 function init() {
   loadEvents();
   loadWeather();
@@ -145,3 +171,16 @@ function init() {
 }
 
 init();
+
+if (window.matchMedia("(width <= 650px)")) {
+  document.querySelectorAll('.nav-item').forEach(navElement => {
+    navElement.addEventListener('click', (e) => {
+      e.preventDefault()
+      togglemenu()
+      setTimeout(() => {
+        location.href = e.target.href
+      }, 650)
+
+    })
+  });
+}
