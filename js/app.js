@@ -98,9 +98,14 @@ function loadWeather() {
   fetch('https://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m')
     .then(function (response) {
       var data = response.json();
+      return data
+
+    })
+    .then(data => {
       document.getElementById('weather').innerHTML =
         'Today at the centre: ' + data.current.temperature_2m + '&deg;C';
-    });
+    })
+    ;
 }
 
 // RSVP form
