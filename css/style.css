@@ -285,7 +285,12 @@ h2 {
 .rsvp-card {
   background: #f1f1f1;
   padding: 16px;
-  margin-bottom: 12px;
+  margin-bottom: 4px;
+}
+
+.full {
+  pointer-events: none;
+  opacity: .1;
 }
 
 @media screen and (max-width:755px) {

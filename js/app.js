@@ -1,8 +1,5 @@
 import { addCardEvents, fillEventSelect, filterByCategory, handleMobileNavigationClicks, handleSearch, handleSubmission, renderEvents, renderRecentEvents, sortEvents, togglemenu } from "./utilities/utilityFnc.js";
 
-let eventsList = [];
-let rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];
-
 const menuBtn = document.getElementById('menu-toggle')
 const backdrop = document.querySelector('.nav-backdrop')
 const filterButtons = document.querySelectorAll('.filter-btn');
@@ -10,7 +7,7 @@ const filterButtons = document.querySelectorAll('.filter-btn');
 function init() {
   loadEvents();
   loadWeather();
-  renderRecentEvents(rsvps);
+  renderRecentEvents();
 }
 
 init();
@@ -22,25 +19,37 @@ window.addEventListener('load', handleMobileNavigationClicks)
 
 menuBtn.addEventListener('click', () => togglemenu(backdrop))
 backdrop.addEventListener('click', (e) => { e.target.classList.contains('pop') && togglemenu(backdrop) })
-document.getElementById('rsvp-form').addEventListener('submit', (e) => handleSubmission(e, eventsList, rsvps));
-document.getElementById('search').addEventListener('keyup', (e) => handleSearch(e.target, eventsList));
-filterButtons.forEach(button => button.addEventListener('click', (e) => filterByCategory(e.target, eventsList)))
+document.getElementById('rsvp-form').addEventListener('submit', (e) => handleSubmission(e));
+document.getElementById('search').addEventListener('keyup', (e) => handleSearch(e.target));
+filterButtons.forEach(button => button.addEventListener('click', (e) => filterByCategory(e.target)))
 
 
 
 // ASYNC
 function loadEvents() {
-  fetch('data/events.json')
-    .then(function (response) {
-      return response.json();
-    })
-    .then(function (data) {
-      eventsList = data;
-      sortEvents(eventsList);
-      renderEvents(eventsList);
-      fillEventSelect(eventsList);
-      addCardEvents()
-    });
+  if (!localStorage.getItem('loggued')) {
+    fetch('data/events.json')
+      .then(function (response) {
+        return response.json();
+      })
+      .then(function (data) {
+        const eventsList = data
+        console.log('data');
+        localStorage.setItem('loggued', true)
+        localStorage.setItem('availableEvents', JSON.stringify(eventsList))
+        sortEvents(eventsList);
+        renderEvents(eventsList);
+        fillEventSelect(eventsList);
+        addCardEvents()
+      });
+  }
+  else {
+    const eventsList = JSON.parse(localStorage.getItem('availableEvents'));
+    sortEvents(eventsList);
+    renderEvents(eventsList);
+    fillEventSelect(eventsList);
+    addCardEvents()
+  }
 }
 
 function loadWeather() {

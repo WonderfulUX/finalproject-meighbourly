@@ -56,7 +56,7 @@ function renderEvents(list) {
         }
         eventsCtn.innerHTML += `
       <article class="card">
-        <a class="rsvp-card-link" href="#rsvp" data-id="${ev.id}">
+        <a class="rsvp-card-link ${status === 'Full' ? 'full' : ''}" ${status !== 'Full' ? 'href="#rsvp"' : ''} data-id="${ev.id}">
           <h3>${ev.title}</h3>
           <div class="event-meta">  ${ev.date} &middot; ${ev.location} &middot; ${ev.category}</div>
           <p class="event-desc">${ev.description}</p>
@@ -74,7 +74,7 @@ function renderRecentEvents() {
     let list = document.getElementById('recent-list');
     list.innerHTML = '';
     for (let i = 0; i < rsvps.length; i++) {
-        list.innerHTML += '<li class="rsvp-card">' + rsvps[i].name + ' is going to ' + rsvps[i].event + '</li>';
+        list.innerHTML += '<li class="rsvp-card"> <strong>' + rsvps[i].name + '</strong> is going to <strong>' + rsvps[i].event + '</strong> on some date</li>';
     }
     if (document.querySelector('.rsvp-card')) document.querySelector('.no-rsvps').classList.add('dnone')
     else document.querySelector('.no-rsvps').classList.remove('dnone')
@@ -84,8 +84,9 @@ function renderRecentEvents() {
 }
 
 function fillEventSelect(events) {
+    select.innerHTML = ''
     for (let i = 0; i < events.length; i++) {
-        select.innerHTML += '<option value="' + events[i].id + '">' + events[i].title + '</option>';
+        if (events[i].spotsLeft !== 0) select.innerHTML += '<option value="' + events[i].id + '">' + events[i].title + '</option>';
     }
 }
 
@@ -99,14 +100,15 @@ function addCardEvents() {
     cardLinks.forEach(cardLink => {
         cardLink.addEventListener('click', (e) => {
             const id = e.target.closest('.rsvp-card-link').getAttribute('data-id');
-            console.log(id);
             updateSelectValue(id)
         })
     })
 }
 
-function handleSubmission(e, eventsArray, userRsvps) {
+function handleSubmission(e) {
     e.preventDefault()
+    const userRsvps = JSON.parse(localStorage.getItem('rsvps')) || []
+    const eventsArray = JSON.parse(localStorage.getItem('availableEvents'))
     let name = document.getElementById('name').value;
     let email = document.getElementById('email').value;
     let eventId = document.getElementById('eventSelect').value;
@@ -120,14 +122,17 @@ function handleSubmission(e, eventsArray, userRsvps) {
     localStorage.setItem('rsvps', JSON.stringify(userRsvps));
 
     document.getElementById('success').innerHTML = 'Thanks ' + name + ', see you there!';
-    // const rsvpEventsList = eventsArray.filter(event => event.title === ev.title)
-    // console.log(nonRsvpEvents);
-
+    const rsvpEventsList = eventsArray.filter(event => event.title !== ev.title)
+    console.log(rsvpEventsList)
+    localStorage.setItem('availableEvents', JSON.stringify(rsvpEventsList))
+    renderEvents(rsvpEventsList)
+    fillEventSelect(rsvpEventsList)
     renderRecentEvents();
 }
 
 // filter events
-function handleSearch(searchInput, eventsArray) {
+function handleSearch(searchInput) {
+    const eventsArray = JSON.parse(localStorage.getItem('availableEvents'))
     let term = searchInput.value;
     let results = [];
     for (let i = 0; i < eventsArray.length; i++) {
@@ -138,7 +143,8 @@ function handleSearch(searchInput, eventsArray) {
     renderEvents(results);
 }
 
-function filterByCategory(target, eventsList) {
+function filterByCategory(target) {
+    const eventsList = JSON.parse(localStorage.getItem('availableEvents'))
     let category = target.closest('.filter-btn').dataset.category;
     if (category == 'all') {
         renderEvents(eventsList);
@@ -151,6 +157,15 @@ function filterByCategory(target, eventsList) {
         }
     }
     renderEvents(results);
+}
+
+function updateDisplay(selectedEvent) {
+    updateList(selectedEvent)
+    updateSelect(selectedEvent)
+}
+
+function updateList(event) {
+    event
 }
 
 export {
