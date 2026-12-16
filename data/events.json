@@ -2,7 +2,9 @@
   {
     "id": 1,
     "title": "Intro to Pottery",
+    "image": "./img/pottery.webp",
     "category": "Workshop",
+    "icon": "./svg/workshop.svg",
     "date": "12/5/2026",
     "location": "Studio B",
     "spotsLeft": 4,
@@ -11,7 +13,9 @@
   {
     "id": 2,
     "title": "Winter Potluck",
+    "image": "./img/food.webp",
     "category": "Social",
+    "icon": "./svg/social.svg",
     "date": "12/19/2026",
     "location": "Main Hall",
     "spotsLeft": 0,
@@ -20,7 +24,9 @@
   {
     "id": 3,
     "title": "Pickup Basketball",
+    "image": "./img/basketball.webp",
     "category": "Sports",
+    "icon": "./svg/sports.svg",
     "date": "12/12/2026",
     "location": "Gym",
     "spotsLeft": 10,
@@ -29,7 +35,9 @@
   {
     "id": 4,
     "title": "Resume Clinic",
+    "image": "./img/resume.webp",
     "category": "Workshop",
+    "icon": "./svg/workshop.svg",
     "date": "1/9/2027",
     "location": "Room 104",
     "spotsLeft": 6,
@@ -38,7 +46,9 @@
   {
     "id": 5,
     "title": "Board Game Night",
+    "image": "./img/game.webp",
     "category": "Social",
+    "icon": "./svg/social.svg",
     "date": "12/8/2026",
     "location": "Lounge",
     "spotsLeft": 15,
@@ -47,7 +57,9 @@
   {
     "id": 6,
     "title": "Learn to Skate",
+    "image": "./img/skating.webp",
     "category": "Sports",
+    "icon": "./svg/sports.svg",
     "date": "1/16/2027",
     "location": "Outdoor Rink",
     "spotsLeft": 2,
@@ -56,7 +68,9 @@
   {
     "id": 7,
     "title": "Intro to Coding for Seniors",
+    "image": "./img/coding.webp",
     "category": "Workshop",
+    "icon": "./svg/workshop.svg",
     "date": "12/10/2026",
     "location": "Computer Lab",
     "spotsLeft": 8,
@@ -65,7 +79,9 @@
   {
     "id": 8,
     "title": "Holiday Lights Walk",
+    "image": "./img/walk.webp",
     "category": "Social",
+    "icon": "./svg/social.svg",
     "date": "12/22/2026",
     "location": "Front Entrance",
     "spotsLeft": 25,

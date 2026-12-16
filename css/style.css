@@ -50,6 +50,10 @@ textarea {
   outline: none;
 } */
 
+h1 {
+  font-size: clamp(30px, 6vw, 50px);
+}
+
 #header {
   background: #2e7d6b;
   height: 80px;
@@ -87,14 +91,29 @@ nav {
   cursor: pointer;
   line-height: 60px;
   padding: 0 20px;
+  text-decoration: none;
+  transition: color .15s linear;
+}
+
+.meta {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+  align-items: center;
+}
+
+.meta img,
+.meta svg {
+  width: 16px;
+  height: auto;
 }
 
 .nav-item:hover {
-  text-decoration: underline;
+  color: #edd078;
 }
 
 .weather {
-  background: #e8f5f1;
+  background: #f1f9f6;
   color: #2e7d6b;
   padding: 10px 40px;
   font-size: 14px;
@@ -106,9 +125,6 @@ nav {
   padding: 20px;
 }
 
-h1 {
-  margin-bottom: 20px;
-}
 
 h2 {
   margin: 24px 0 20px;
@@ -134,25 +150,67 @@ h2 {
   padding: 8px 16px;
   font-size: 14px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
-.filter-btn:hover {
+.filter-btn svg {
+  fill: #2e7d6b;
+  width: 20px;
+  height: auto;
+}
+
+#hero {
+  width: 100%;
+  height: 500px;
+  background: linear-gradient(to bottom, #00000090, #00000090), center / cover no-repeat url('../img/hero.webp');
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
   background: #2e7d6b;
   color: #ffffff;
+}
+
+.filter-btn:hover svg,
+.filter-btn.active svg {
+  fill: #ffffff;
 }
 
 .card {
   position: relative;
   width: 340px;
-  height: 260px;
   border: 1px solid #eeeeee;
   background: #fafafa;
+  box-shadow: 0 0 4px 4px #00000000;
+  transition: scale .15s linear, background-color .15s linear;
+}
+
+.card:not(:has(.full)):hover {
+  scale: 1.03;
+  background: #edd078;
+}
+
+.card:not(:has(.full)):hover .rsvp-btn {
+  background: #2e7d6b;
+  color: white;
 }
 
 #events {
   display: grid;
   grid-template-columns: repeat(auto-fill, 340px);
   gap: 20px;
+}
+
+#book-event,
+#events,
+#recent {
+  margin-bottom: 80px;
 }
 
 #events .card h3 {
@@ -162,9 +220,9 @@ h2 {
 }
 
 .event-meta {
-  color: #bbbbbb;
-  margin-bottom: 4px;
   font-size: 13px;
+  margin-bottom: 8px;
+  opacity: .7;
 }
 
 .event-desc {
@@ -175,16 +233,19 @@ h2 {
 
 .spots {
   font-weight: bold;
-  color: #e57373;
+  color: #0051ff;
 }
 
 .rsvp-btn {
   display: inline-block;
-  background: #2e7d6b;
-  color: #ffffff;
+  color: #2e7d6b;
+  border: 1px solid;
   padding: 8px 14px;
   margin-top: 10px;
   cursor: pointer;
+  width: 100%;
+  text-align: center;
+  transition: background-color .15s linear, color .15s linear;
 }
 
 .rsvp-card-link {
@@ -219,6 +280,11 @@ h2 {
   padding: 12px 24px;
   font-size: 16px;
   cursor: pointer;
+  transition: background-color .15s linear;
+}
+
+.submit:hover {
+  background: #111;
 }
 
 .success {
@@ -290,7 +356,45 @@ h2 {
 
 .full {
   pointer-events: none;
-  opacity: .1;
+  position: relative;
+  background: #cc000010;
+}
+
+.full::after {
+  content: 'No spots left';
+  letter-spacing: 2%;
+  display: block;
+  width: 80%;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% -20px;
+  background: #cc0000;
+  color: white;
+  padding: 20px;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.full .rsvp-btn,
+.full .spots {
+  opacity: 0;
+}
+
+.low .spots {
+  color: #996300;
+}
+
+.event-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+#events-title {
+  margin-bottom: 20px;
 }
 
 @media screen and (max-width:755px) {
@@ -312,6 +416,10 @@ h2 {
 
   #header {
     padding: 10px 12px;
+  }
+
+  #hero {
+    height: 300px;
   }
 
 }
@@ -399,8 +507,16 @@ h2 {
     margin: 0 auto;
   }
 
-  section:not(#about) {
-    margin-bottom: 80px;
+  section {
+    margin-bottom: 50px;
+  }
+
+  #about {
+    margin-bottom: 20px;
+  }
+
+  #hero {
+    margin-bottom: 0;
   }
 
   #filters {
@@ -410,5 +526,9 @@ h2 {
 
   .container {
     padding-inline: 8px;
+  }
+
+  #hero {
+    height: 250px;
   }
 }
