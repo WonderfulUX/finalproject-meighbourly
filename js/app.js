@@ -21,12 +21,18 @@ menuBtn.addEventListener('click', () => togglemenu(backdrop))
 backdrop.addEventListener('click', (e) => { e.target.classList.contains('pop') && togglemenu(backdrop) })
 document.getElementById('rsvp-form').addEventListener('submit', (e) => handleSubmission(e));
 document.getElementById('search').addEventListener('keyup', (e) => handleSearch(e.target));
-filterButtons.forEach(button => button.addEventListener('click', (e) => filterByCategory(e.target)))
+filterButtons.forEach(button => button.addEventListener('click', (e) => {
+  let category = e.target.closest('.filter-btn').dataset.category;
+  document.querySelector('.active').classList.remove('active')
+  e.target.closest('.filter-btn').classList.add('active')
+  filterByCategory(category)
+}))
+success.addEventListener('click', () => success.classList.remove('slideIn'))
 
 
 
 // ASYNC
-function loadEvents() {
+export function loadEvents() {
   if (!localStorage.getItem('loggued')) {
     fetch('data/events.json')
       .then(function (response) {
@@ -34,9 +40,9 @@ function loadEvents() {
       })
       .then(function (data) {
         const eventsList = data
-        console.log('data');
         localStorage.setItem('loggued', true)
-        localStorage.setItem('availableEvents', JSON.stringify(eventsList))
+        localStorage.setItem('allEvents', JSON.stringify(eventsList))
+        localStorage.setItem('userAvailableEvents', JSON.stringify(eventsList))
         sortEvents(eventsList);
         renderEvents(eventsList);
         fillEventSelect(eventsList);
@@ -44,7 +50,7 @@ function loadEvents() {
       });
   }
   else {
-    const eventsList = JSON.parse(localStorage.getItem('availableEvents'));
+    const eventsList = JSON.parse(localStorage.getItem('userAvailableEvents'));
     sortEvents(eventsList);
     renderEvents(eventsList);
     fillEventSelect(eventsList);

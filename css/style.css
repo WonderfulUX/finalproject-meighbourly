@@ -6,6 +6,24 @@
   box-sizing: border-box;
 }
 
+:root {
+  --theme: #29705f;
+  --white: #FFF;
+  --black: #333;
+  --yellow: hsl(45, 96%, 60%);
+  --dark-orange: #cc8500;
+  --red: #cc0000;
+  --bg: #f1f9f6;
+  --card-bg: #f5f5f5;
+  --backdrop: #00000090;
+  --blue: #0051ff;
+  --border: 1px solid hsl(from var(--black) h s l / 30%);
+  --rsvp-color: #d9aa1c;
+  --rsvp-bg: hsl(from var(--yellow) h s l / 10%);
+  --full-bg: hsl(from var(--red) h s l / 5%);
+  --success: green;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -27,6 +45,30 @@ textarea::placeholder {
   opacity: .5;
 }
 
+
+
+input[type='text'],
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-border-radius: 0;
+  border-radius: 0;
+}
+
+input,
+button,
+textarea,
+select,
+.rsvp-btn {
+  border-radius: 4px;
+}
+
+.rsvp-card,
+.card,
+#about {
+  border-radius: 10px;
+}
+
 button {
   background: none;
   border: none;
@@ -38,12 +80,13 @@ button {
 body {
   font-family: Arial, sans-serif;
   margin: 0;
-  background: #ffffff;
-  color: #333333;
+  background: var(--white);
+  color: var(--black);
 }
 
 textarea {
   font-family: Arial, sans-serif;
+  resize: vertical;
 }
 
 /* *:focus {
@@ -55,7 +98,7 @@ h1 {
 }
 
 #header {
-  background: #2e7d6b;
+  background: var(--theme);
   height: 80px;
   padding: 10px 40px;
   display: flex;
@@ -71,7 +114,7 @@ h1 {
 }
 
 .brand-label {
-  color: #ffffff;
+  color: var(--white);
   font-size: 32px;
 }
 
@@ -86,7 +129,7 @@ nav {
 
 .nav-item {
   display: inline-block;
-  color: #ffffff;
+  color: var(--white);
   font-size: 18px;
   cursor: pointer;
   line-height: 60px;
@@ -109,12 +152,12 @@ nav {
 }
 
 .nav-item:hover {
-  color: #edd078;
+  color: var(--yellow);
 }
 
 .weather {
-  background: #f1f9f6;
-  color: #2e7d6b;
+  background: var(--bg);
+  color: var(--theme);
   padding: 10px 40px;
   font-size: 14px;
 }
@@ -134,7 +177,7 @@ h2 {
   width: 400px;
   padding: 10px;
   font-size: 16px;
-  border: 1px solid #dddddd;
+  border: var(--border);
 }
 
 #filters {
@@ -144,19 +187,20 @@ h2 {
 }
 
 .filter-btn {
-  background: #ffffff;
-  border: 2px solid #2e7d6b;
-  color: #2e7d6b;
+  background: var(--white);
+  border: 1px solid var(--theme);
+  color: var(--theme);
   padding: 8px 16px;
   font-size: 14px;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 4px;
+  transition: background-color .1s linear;
 }
 
 .filter-btn svg {
-  fill: #2e7d6b;
+  fill: var(--theme);
   width: 20px;
   height: auto;
 }
@@ -164,41 +208,50 @@ h2 {
 #hero {
   width: 100%;
   height: 500px;
-  background: linear-gradient(to bottom, #00000090, #00000090), center / cover no-repeat url('../img/hero.webp');
+  background: linear-gradient(to bottom, var(--backdrop), var(--backdrop)), center / cover no-repeat url('../img/hero.webp');
   display: flex;
   justify-content: center;
   align-items: center;
-  color: white;
+  color: var(--white);
 }
 
-.filter-btn:hover,
+.filter-btn:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
 .filter-btn.active {
-  background: #2e7d6b;
-  color: #ffffff;
+  background: var(--theme);
+  color: var(--white);
 }
 
 .filter-btn:hover svg,
 .filter-btn.active svg {
-  fill: #ffffff;
+  fill: var(--white);
 }
 
 .card {
   position: relative;
   width: 340px;
-  border: 1px solid #eeeeee;
-  background: #fafafa;
-  box-shadow: 0 0 4px 4px #00000000;
+  background: var(--card-bg);
   transition: scale .15s linear, background-color .15s linear;
+  /* overflow: hidden; */
 }
+
+/* .card:focus,
+.card:focus-within,
+.card:focus-visible {
+  box-shadow: 0 0 1px #000;
+} */
 
 .card:not(:has(.full)):hover {
   scale: 1.03;
-  background: #edd078;
+  background: hsl(from var(--yellow) h s l / 30%);
 }
 
 .card:not(:has(.full)):hover .rsvp-btn {
-  background: #2e7d6b;
-  color: white;
+  background: var(--theme);
+  color: var(--white);
 }
 
 #events {
@@ -214,7 +267,7 @@ h2 {
 }
 
 #events .card h3 {
-  color: #2e7d6b;
+  color: var(--theme);
   margin-bottom: 8px;
 
 }
@@ -233,12 +286,12 @@ h2 {
 
 .spots {
   font-weight: bold;
-  color: #0051ff;
+  color: var(--blue);
 }
 
 .rsvp-btn {
   display: inline-block;
-  color: #2e7d6b;
+  color: var(--theme);
   border: 1px solid;
   padding: 8px 14px;
   margin-top: 10px;
@@ -270,12 +323,12 @@ h2 {
   padding: 10px;
   margin-bottom: 12px;
   font-size: 16px;
-  border: 1px solid #dddddd;
+  border: var(--border);
 }
 
 .submit {
-  background: #2e7d6b;
-  color: #ffffff;
+  background: var(--theme);
+  color: var(--white);
   border: none;
   padding: 12px 24px;
   font-size: 16px;
@@ -284,12 +337,26 @@ h2 {
 }
 
 .submit:hover {
-  background: #111;
+  background: var(--black);
 }
 
 .success {
-  color: #81c784;
+  padding: 10px 30px 10px 20px;
+  background-color: lightgreen;
+  color: var(--theme);
   margin-top: 10px;
+  position: fixed;
+  top: 20px;
+  right: 0;
+  translate: 110% 0;
+  transition: translate .8s cubic-bezier(0.075, 0.82, 0.165, 1);
+  border-radius: 10px 0 0 10px;
+  color: var(--green);
+  z-index: 5;
+}
+
+.success.slideIn {
+  translate: 0 0;
 }
 
 #recent-list li {
@@ -298,7 +365,7 @@ h2 {
 
 #about {
   padding: 24px;
-  background: #e8f5f1;
+  background: hsl(from var(--theme) h s l / 10%);
 }
 
 #about h2 {
@@ -306,8 +373,8 @@ h2 {
 }
 
 #footer {
-  background: #2e7d6b;
-  color: #ffffff;
+  background: var(--theme);
+  color: var(--white);
   text-align: center;
   padding: 20px;
   margin-top: 40px;
@@ -317,7 +384,7 @@ h2 {
   display: none;
   width: 80px;
   height: 60px;
-  color: #FFF;
+  color: var(--white);
   font-size: 18px;
   position: relative;
   z-index: 3;
@@ -328,12 +395,12 @@ h2 {
 }
 
 .nav-backdrop {
-  background: #00000000;
+  background: none;
 }
 
 .no-rsvps {
-  color: #d9aa1c;
-  background: #e6bc4110;
+  color: var(--rsvp-color);
+  background: var(--rsvp-bg);
   padding: 20px;
   border-left: 4px solid;
   margin-bottom: 20px;
@@ -349,33 +416,55 @@ h2 {
 }
 
 .rsvp-card {
-  background: #f1f1f1;
-  padding: 16px;
+  background: hsl(from var(--black) h s l / 5%);
+  padding: 8px 16px;
   margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cancel {
+  background: var(--dark-orange);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s linear;
+  line-height: 40px;
+  height: 100%;
+  color: var(--white);
+  padding: 0 16px;
+  font-weight: bold;
+  width: fit-content;
+}
+
+.rsvp-card:hover .cancel {
+  opacity: 1;
+  pointer-events: unset;
 }
 
 .full {
   pointer-events: none;
   position: relative;
-  background: #cc000010;
+  background: var(--full-bg);
 }
 
 .full::after {
   content: 'No spots left';
   letter-spacing: 2%;
   display: block;
-  width: 80%;
+  width: 100%;
   position: absolute;
   bottom: 0;
   left: 50%;
-  translate: -50% -20px;
-  background: #cc0000;
-  color: white;
-  padding: 20px;
+  translate: -50% 0;
+  background: var(--red);
+  color: var(--white);
+  padding: 22px;
   font-weight: 600;
   font-size: 13px;
   text-transform: uppercase;
   text-align: center;
+  border-radius: 0 0 10px 10px;
 }
 
 .full .rsvp-btn,
@@ -384,7 +473,7 @@ h2 {
 }
 
 .low .spots {
-  color: #996300;
+  color: var(--dark-orange);
 }
 
 .event-img {
@@ -395,6 +484,12 @@ h2 {
 
 #events-title {
   margin-bottom: 20px;
+}
+
+@media screen and (max-width:1024px) {
+  .cancel {
+    opacity: 1;
+  }
 }
 
 @media screen and (max-width:755px) {
@@ -422,6 +517,16 @@ h2 {
     height: 300px;
   }
 
+  .rsvp-card {
+    flex-direction: column;
+    align-items: unset;
+    gap: 10px;
+  }
+
+  .cancel {
+    align-self: flex-end;
+  }
+
 }
 
 @media screen and (max-width:650px) {
@@ -444,7 +549,8 @@ h2 {
     right: 0;
     left: 0;
     bottom: 0;
-    background: #000000CC;
+    translate: 100% 0;
+    background: var(--backdrop);
     display: none;
     justify-content: flex-end;
     z-index: 2;
@@ -453,6 +559,7 @@ h2 {
 
   .nav-backdrop.pop {
     display: flex;
+    translate: 0 0;
   }
 
   nav {
@@ -461,7 +568,7 @@ h2 {
     translate: 100% 0;
     height: 100vh;
     justify-content: center;
-    background: #2e7d6b;
+    background: var(--theme);
     transition: translate .8s cubic-bezier(0.075, 0.82, 0.165, 1);
   }
 

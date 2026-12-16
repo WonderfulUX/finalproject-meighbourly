@@ -47,7 +47,7 @@ at commit :
 
 ## Decision log
 + Add all utilities functions in a /utilities/utilityFnc.js file
-+ Improve the js logic to get an intuitive experience setting up other variables in the localStorage like firstConnect and availableEvents
++ Improve the js logic to get an intuitive experience setting up other variables in the localStorage like firstConnect and userAvailableEvents
 + Improve the visual look of the app 
 
 ## Challenges & solutions

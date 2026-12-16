@@ -1,3 +1,4 @@
+import { loadEvents } from "../app.js";
 
 // ELEMENTS
 const eventsCtn = document.getElementById('events');
@@ -28,7 +29,7 @@ function handleMobileNavigationClicks() {
                 togglemenu()
                 setTimeout(() => {
                     location.href = e.target.href
-                }, 650)
+                }, 600)
 
             })
         });
@@ -55,7 +56,8 @@ function renderEvents(list) {
             status = ev.spotsLeft + ' spots left';
         }
         const formattedDate = new Date(ev.date).toDateString()
-        eventsCtn.innerHTML += `
+        if (document.querySelector('.filter-btn.active').getAttribute('data-category'))
+            eventsCtn.innerHTML += `
       <article class="card">
         <a class="rsvp-card-link ${ev.spotsLeft < 10 ? 'low' : ''} ${status === 'Full' ? 'full' : ''}" ${status !== 'Full' ? 'href="#rsvp"' : ''} data-id="${ev.id}">
           <img src"" loading="lazy" class="event-img img${ev.id}" alt="${ev.title} with Neighbourly community in Toronto"/>
@@ -103,13 +105,16 @@ function renderRecentEvents() {
     let list = document.getElementById('recent-list');
     list.innerHTML = '';
     for (let i = 0; i < rsvps.length; i++) {
-        list.innerHTML += '<li class="rsvp-card"> <strong>' + rsvps[i].name + '</strong> is going to <strong>' + rsvps[i].event + '</strong> on <strong>' + new Date(rsvps[i].date).toDateString() + '</strong></li>';
+        list.innerHTML += '<li class="rsvp-card" data-id="' + rsvps[i].id + '"> <span><strong>' + rsvps[i].name + '</strong> is going to <strong>' + rsvps[i].event + '</strong> on <strong>' + new Date(rsvps[i].date).toDateString() + '</strong></span><button class="cancel">Cancel RSVP</button></li>';
     }
+
     if (document.querySelector('.rsvp-card')) document.querySelector('.no-rsvps').classList.add('dnone')
     else document.querySelector('.no-rsvps').classList.remove('dnone')
     setTimeout(() => {
-        document.querySelector('#success').innerHTML = ''
-    }, 2000)
+        document.querySelector('#success').classList.remove('slideIn')
+    }, 5000)
+
+    rsvps.forEach(rsvp => createCancelEvent(rsvp.id))
 }
 
 function fillEventSelect(events) {
@@ -137,7 +142,7 @@ function addCardEvents() {
 function handleSubmission(e) {
     e.preventDefault()
     const userRsvps = JSON.parse(localStorage.getItem('rsvps')) || []
-    const eventsArray = JSON.parse(localStorage.getItem('availableEvents'))
+    const eventsArray = JSON.parse(localStorage.getItem('userAvailableEvents'))
     let name = document.getElementById('name').value;
     let email = document.getElementById('email').value;
     let eventId = document.getElementById('eventSelect').value;
@@ -147,22 +152,29 @@ function handleSubmission(e) {
         if (eventsArray[i].id == eventId) ev = eventsArray[i];
     }
 
-    userRsvps.push({ name: name, email: email, event: ev.title, date: ev.date });
+    userRsvps.push({ name: name, email: email, event: ev.title, date: ev.date, id: ev.id });
     localStorage.setItem('rsvps', JSON.stringify(userRsvps));
 
-    document.getElementById('success').innerHTML = 'Thanks ' + name + ', see you there!';
-    const rsvpEventsList = eventsArray.filter(event => event.title !== ev.title)
-    console.log(rsvpEventsList)
-    localStorage.setItem('availableEvents', JSON.stringify(rsvpEventsList))
-    sortEvents(rsvpEventsList)
-    renderEvents(rsvpEventsList)
+    document.getElementById('success').innerHTML = '✓  Thanks ' + name + ', your RSVP is confirmed';
+    document.querySelector('#success').classList.add('slideIn')
+    let rsvpEventsList = eventsArray.filter(event => event.title !== ev.title)
+
+    // console.log(rsvpEventsList)
+    localStorage.setItem('userAvailableEvents', JSON.stringify(rsvpEventsList))
+
+    const activeCategory = document.querySelector('.filter-btn.active').getAttribute('data-category')
+    if (activeCategory !== 'all') {
+        filterByCategory(activeCategory)
+    }
     fillEventSelect(rsvpEventsList)
     renderRecentEvents();
+    document.querySelector('#search').value = ''
+    document.querySelector('.rsvp-card') && createCancelEvent(ev.id)
 }
 
 // filter events
 function handleSearch(searchInput) {
-    const eventsArray = JSON.parse(localStorage.getItem('availableEvents'))
+    const eventsArray = JSON.parse(localStorage.getItem('userAvailableEvents'))
     let term = searchInput.value;
     let results = [];
     for (let i = 0; i < eventsArray.length; i++) {
@@ -174,12 +186,9 @@ function handleSearch(searchInput) {
     renderEvents(results);
 }
 
-function filterByCategory(target) {
-    const eventsList = JSON.parse(localStorage.getItem('availableEvents'))
-    let category = target.closest('.filter-btn').dataset.category;
-    document.querySelector('.active').classList.remove('active')
-    target.closest('.filter-btn').classList.add('active')
-    if (category == 'all') {
+function filterByCategory(category) {
+    const eventsList = JSON.parse(localStorage.getItem('userAvailableEvents'))
+    if (category === 'all') {
         sortEvents(eventsList);
         renderEvents(eventsList);
         return;
@@ -194,8 +203,23 @@ function filterByCategory(target) {
     renderEvents(results);
 }
 
-function updateList(event) {
-    event
+function createCancelEvent(eventId) {
+    document.querySelector(`.rsvp-card[data-id='${eventId}'] .cancel`).addEventListener('click', () => cancelEvent(`${eventId}`))
+}
+function cancelEvent(eventId) {
+    const allEvents = JSON.parse(localStorage.getItem('allEvents'))
+    const [eventToRestore] = allEvents.filter(event => +event.id === +eventId)
+    let rsvps = JSON.parse(localStorage.getItem('rsvps'))
+    let userAvailableEvents = JSON.parse(localStorage.getItem('userAvailableEvents'))
+
+    document.querySelector(`.rsvp-card[data-id='${eventId}']`).remove()
+    userAvailableEvents.push(eventToRestore)
+    rsvps = rsvps.filter(rsvp => +rsvp.id !== +eventId)
+
+
+    localStorage.setItem('rsvps', JSON.stringify(rsvps))
+    localStorage.setItem('userAvailableEvents', JSON.stringify(userAvailableEvents))
+    loadEvents()
 }
 
 export {
