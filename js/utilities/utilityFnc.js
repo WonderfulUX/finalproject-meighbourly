@@ -166,12 +166,15 @@ function handleSubmission(e) {
         , 300)
     let rsvpEventsList = eventsArray.filter(event => event.title !== ev.title)
 
-    // console.log(rsvpEventsList)
     localStorage.setItem('userAvailableEvents', JSON.stringify(rsvpEventsList))
 
     const activeCategory = document.querySelector('.filter-btn.active').getAttribute('data-category')
     if (activeCategory !== 'all') {
         filterByCategory(activeCategory)
+    }
+    else {
+        sortEvents(rsvpEventsList);
+        renderEvents(rsvpEventsList);
     }
     fillEventSelect(rsvpEventsList)
     renderRecentEvents();
@@ -246,7 +249,12 @@ function cancelEvent(eventId) {
 
     localStorage.setItem('rsvps', JSON.stringify(rsvps))
     localStorage.setItem('userAvailableEvents', JSON.stringify(userAvailableEvents))
+
     loadEvents()
+    const activeCategory = document.querySelector('.filter-btn.active').getAttribute('data-category')
+    if (activeCategory !== 'all') {
+        filterByCategory(activeCategory)
+    }
 }
 
 export {

@@ -237,14 +237,7 @@ h2 {
   width: 340px;
   background: var(--card-bg);
   transition: scale .15s linear, background-color .15s linear;
-  /* overflow: hidden; */
 }
-
-/* .card:focus,
-.card:focus-within,
-.card:focus-visible {
-  box-shadow: 0 0 1px #000;
-} */
 
 .card:not(:has(.full)):hover {
   scale: 1.03;
@@ -353,7 +346,6 @@ h2 {
   transition: translate .8s cubic-bezier(0.075, 0.82, 0.165, 1);
   border-radius: 10px 0 0 10px;
   z-index: 5;
-  box-shadow: 0 0 4px 4px #00000008;
   font-size: 14px;
 }
 
@@ -363,11 +355,8 @@ h2 {
 }
 
 .error {
-  background-color: hsl(0, 100%, 95%);
+  background-color: #ffcccc;
   color: var(--red);
-  border: 2px solid hsl(from var(--red) h s l / 20%);
-  border-right: none;
-  /* font-weight: bold; */
 }
 
 #rsvp-form .invalid,
