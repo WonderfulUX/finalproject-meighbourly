@@ -27,20 +27,24 @@ filterButtons.forEach(button => button.addEventListener('click', (e) => {
   e.target.closest('.filter-btn').classList.add('active')
   filterByCategory(category)
 }))
+
+
 success.addEventListener('click', () => success.classList.remove('slideIn'))
+document.getElementById('name').addEventListener('click', (e) => e.target.classList.remove('invalid'))
+document.getElementById('email').addEventListener('click', (e) => e.target.classList.remove('invalid'))
+document.querySelector('.error').addEventListener('click', (e) => e.target.classList.remove('slideIn'))
 
 
 
 // ASYNC
 export function loadEvents() {
-  if (!localStorage.getItem('loggued')) {
+  if (!localStorage.getItem('allEvents')) {
     fetch('data/events.json')
       .then(function (response) {
         return response.json();
       })
       .then(function (data) {
         const eventsList = data
-        localStorage.setItem('loggued', true)
         localStorage.setItem('allEvents', JSON.stringify(eventsList))
         localStorage.setItem('userAvailableEvents', JSON.stringify(eventsList))
         sortEvents(eventsList);

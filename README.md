@@ -1,9 +1,3 @@
-
-
-what the site is · how to run it locally · before/after Lighthouse · your feature(s) and why you
-chose them · a decision log (3–5 decisions you made, the options you considered, and why you chose one) ·
-Challenges & Solutions
-
 # Neighbourly project
 
 This project is a local platform showing the events board for a community centre.
@@ -39,10 +33,10 @@ at commit :
 
 | Metric         | Lighthouse    |
 | -------------  |:-------------:|
-| Performance    | --            |
-| Accessibilty   | --            |
-| Best practices | --            |
-| SEO            | --            |
+| Performance    | 97            |
+| Accessibilty   | 94            |
+| Best practices | 96            |
+| SEO            | 91            |
 
 
 ## Decision log
@@ -52,3 +46,5 @@ at commit :
 
 ## Challenges & solutions
 + Moving all unnecessary functions to the utility function got me to be mindful of the execution workflow. The async functions could not be in the utility document, also I had to change the functions definitions to have all my functions working properly. After moving evrything there was a lot of things not working anymore so I went step by step to debug and fix everything
++ I came across an issue that prevent js code to inject untrusted HTML via the innerHTML property. I couldn't understand right away how to use this new feature so I created a dedicated function to dynamically update card image src attribute as a workaround
++ Also, the sequence of events, since the interface could be very interactive, adding and removing rsvps, with rerendering of the UI, the JS code could be optimized even more to have a clear vision of whatit's doing

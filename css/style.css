@@ -53,7 +53,7 @@ select {
   appearance: none;
   -webkit-border-radius: 0;
   border-radius: 0;
-  background: var(--bg);
+  background: var(--white);
   color: var(--black);
 }
 
@@ -253,6 +253,7 @@ h2 {
 
 .card:not(:has(.full)):hover .rsvp-btn {
   background: var(--theme);
+  border: 1px solid var(--theme);
   color: var(--white);
 }
 
@@ -342,22 +343,46 @@ h2 {
   background: var(--black);
 }
 
-.success {
+.success,
+.error {
   padding: 10px 30px 10px 20px;
-  background-color: lightgreen;
-  color: var(--theme);
-  margin-top: 10px;
   position: fixed;
   top: 20px;
   right: 0;
   translate: 110% 0;
   transition: translate .8s cubic-bezier(0.075, 0.82, 0.165, 1);
   border-radius: 10px 0 0 10px;
-  color: var(--green);
   z-index: 5;
+  box-shadow: 0 0 4px 4px #00000008;
+  font-size: 14px;
 }
 
-.success.slideIn {
+.success {
+  background-color: lightgreen;
+  color: var(--theme);
+}
+
+.error {
+  background-color: hsl(0, 100%, 95%);
+  color: var(--red);
+  border: 2px solid hsl(from var(--red) h s l / 20%);
+  border-right: none;
+  /* font-weight: bold; */
+}
+
+#rsvp-form .invalid,
+#rsvp-form .invalid:focus-visible,
+#rsvp-form .invalid:focus-within,
+#rsvp-form .invalid:autofill,
+#rsvp-form .invalid:target,
+#rsvp-form .invalid:focus {
+  border: 2px solid var(--red);
+  background: #ffcccc;
+}
+
+
+.success.slideIn,
+.error.slideIn {
   translate: 0 0;
 }
 

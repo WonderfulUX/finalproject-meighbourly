@@ -142,8 +142,11 @@ function addCardEvents() {
 
 function handleSubmission(e) {
     e.preventDefault()
+    if (!validateInputs()) return
+
     const userRsvps = JSON.parse(localStorage.getItem('rsvps')) || []
     const eventsArray = JSON.parse(localStorage.getItem('userAvailableEvents'))
+
     let name = document.getElementById('name').value;
     let email = document.getElementById('email').value;
     let eventId = document.getElementById('eventSelect').value;
@@ -157,7 +160,10 @@ function handleSubmission(e) {
     localStorage.setItem('rsvps', JSON.stringify(userRsvps));
 
     document.getElementById('success').innerHTML = '✓  Thanks ' + name + ', your RSVP is confirmed';
-    document.querySelector('#success').classList.add('slideIn')
+    setTimeout(() => {
+        document.querySelector('#success').classList.add('slideIn')
+    }
+        , 300)
     let rsvpEventsList = eventsArray.filter(event => event.title !== ev.title)
 
     // console.log(rsvpEventsList)
@@ -171,6 +177,26 @@ function handleSubmission(e) {
     renderRecentEvents();
     document.querySelector('#search').value = ''
     document.querySelector('.rsvp-card') && createCancelEvent(ev.id)
+}
+
+function validateInputs() {
+    let nameInput = document.getElementById('name').value;
+    if (nameInput.includes('script') || nameInput.includes('<') || nameInput.includes('>')) sendError('name')
+    let emailInput = document.getElementById('email').value;
+    if (emailInput.includes('script') || emailInput.includes('<email') || emailInput.includes('>')) sendError('email')
+
+    if (document.querySelector('.invalid')) return false
+    else return true
+}
+
+function sendError(label) {
+    document.querySelector(`input[id="${label}"]`).classList.add('invalid')
+    document.querySelector('.error').textContent = `The ${label} value is incorrect`
+    document.querySelector('.error').classList.add('slideIn')
+    setTimeout(() => {
+        document.querySelector('.error').classList.remove('slideIn')
+    }
+        , 5000)
 }
 
 // filter events
