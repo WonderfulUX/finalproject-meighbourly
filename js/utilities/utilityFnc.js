@@ -6,7 +6,8 @@ const select = document.getElementById('eventSelect');
 const nav = document.querySelector('nav')
 
 //MOBILE NAV FUNCTIONS
-function togglemenu(backdrop) {
+function togglemenu() {
+    const backdrop = document.querySelector('.nav-backdrop')
     document.body.classList.toggle('locked')
     if (backdrop.classList.contains('pop')) {
         nav.classList.remove('slideIn')

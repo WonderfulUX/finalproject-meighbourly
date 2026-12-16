@@ -53,6 +53,8 @@ select {
   appearance: none;
   -webkit-border-radius: 0;
   border-radius: 0;
+  background: var(--bg);
+  color: var(--black);
 }
 
 input,

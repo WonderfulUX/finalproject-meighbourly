@@ -17,8 +17,8 @@ init();
 window.addEventListener('resize', handleMobileNavigationClicks)
 window.addEventListener('load', handleMobileNavigationClicks)
 
-menuBtn.addEventListener('click', () => togglemenu(backdrop))
-backdrop.addEventListener('click', (e) => { e.target.classList.contains('pop') && togglemenu(backdrop) })
+menuBtn.addEventListener('click', () => togglemenu())
+backdrop.addEventListener('click', (e) => { e.target.classList.contains('pop') && togglemenu() })
 document.getElementById('rsvp-form').addEventListener('submit', (e) => handleSubmission(e));
 document.getElementById('search').addEventListener('keyup', (e) => handleSearch(e.target));
 filterButtons.forEach(button => button.addEventListener('click', (e) => {
