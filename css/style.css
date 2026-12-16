@@ -441,21 +441,23 @@ h2 {
 }
 
 .cancel {
-  background: var(--dark-orange);
-  opacity: 0;
+  background: hsl(from var(--dark-orange) h s l / 0%);
   pointer-events: none;
   transition: opacity 0.2s linear;
   line-height: 40px;
   height: 100%;
-  color: var(--white);
+  color: var(--dark-orange);
+  border: 1px solid;
   padding: 0 16px;
   font-weight: bold;
   width: fit-content;
+  transition: background-color .15s linear, color .15s linear;
 }
 
 .rsvp-card:hover .cancel {
-  opacity: 1;
   pointer-events: unset;
+  color: var(--white);
+  background: hsl(from var(--dark-orange) h s l / 100%);
 }
 
 .full {
@@ -504,7 +506,8 @@ h2 {
 
 @media screen and (max-width:1024px) {
   .cancel {
-    opacity: 1;
+    background: var(--dark-orange);
+    color: white;
   }
 }
 

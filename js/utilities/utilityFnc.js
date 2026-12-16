@@ -179,7 +179,7 @@ function handleSubmission(e) {
     fillEventSelect(rsvpEventsList)
     renderRecentEvents();
     document.querySelector('#search').value = ''
-    document.querySelector('.rsvp-card') && createCancelEvent(ev.id)
+    // document.querySelector('.rsvp-card') && createCancelEvent(ev.id)
 }
 
 function validateInputs() {
