@@ -13,7 +13,6 @@ import {
 } from "./utilities/utilityFnc.js";
 
 const menuBtn = document.getElementById('menu-toggle')
-const backdrop = document.querySelector('.nav-backdrop')
 const filterButtons = document.querySelectorAll('.filter-btn');
 
 function init() {
@@ -30,7 +29,6 @@ window.addEventListener('resize', handleMobileNavigationClicks)
 window.addEventListener('load', handleMobileNavigationClicks)
 
 menuBtn.addEventListener('click', () => togglemenu())
-backdrop.addEventListener('click', (e) => { e.target.classList.contains('pop') && togglemenu() })
 document.getElementById('rsvp-form').addEventListener('submit', (e) => handleSubmission(e));
 document.getElementById('search').addEventListener('keyup', (e) => filterEvents(e));
 filterButtons.forEach(button => button.addEventListener('click', (e) => filterEvents(e)))

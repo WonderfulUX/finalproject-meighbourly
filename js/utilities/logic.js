@@ -6,7 +6,8 @@ import {
     getFromLocalStorage,
     sendToLocalStorage,
     validInputs,
-    showAlert
+    showAlert,
+    filterEvents
 } from './utilityFnc.js'
 import { loadEvents } from '../app.js';
 
@@ -45,26 +46,6 @@ export function updateRsvpEventSelection(events) {
     }
 }
 
-
-// category filtering
-export function checkCategoryFiltering() {
-    const activeCategory = document.querySelector('.filter-btn.active').getAttribute('data-category')
-    const eventsList = JSON.parse(localStorage.getItem('userAvailableEvents'))
-    if (activeCategory === 'all') {
-        sortEvents(eventsList);
-        renderEvents(eventsList);
-        return;
-    }
-    let results = [];
-    for (let i = 0; i < eventsList.length; i++) {
-        if (eventsList[i].category === activeCategory) {
-            results.push(eventsList[i]);
-        }
-    }
-    sortEvents(results);
-    renderEvents(results);
-}
-
 // rsvp form submission
 export function handleSubmission(e) {
     e.preventDefault()
@@ -90,7 +71,7 @@ export function handleSubmission(e) {
 
     let rsvpEventsList = eventsArray.filter(event => event.title !== ev.title)
     sendToLocalStorage('userAvailableEvents', rsvpEventsList)
-    checkCategoryFiltering()
+    filterEvents()
     updateRsvpEventSelection(rsvpEventsList)
     renderRsvps();
     document.querySelector('#search').value = ''
@@ -117,6 +98,5 @@ function cancelEvent(eventId) {
     sendToLocalStorage('userAvailableEvents', userAvailableEvents)
 
     loadEvents()
-    checkCategoryFiltering()
-
+    filterEvents()
 }

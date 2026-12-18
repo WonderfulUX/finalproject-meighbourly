@@ -1,7 +1,8 @@
-import { checkCategoryFiltering, renderEvents } from "./logic.js";
+import { renderEvents } from "./logic.js";
 // ELEMENTS
 const select = document.getElementById('eventSelect');
 const nav = document.querySelector('nav')
+const backdrop = document.querySelector('.nav-backdrop')
 
 // ELEMENTS
 export function togglemenu() {
@@ -17,16 +18,24 @@ export function togglemenu() {
     }
 }
 export function handleMobileNavigationClicks() {
-    if (window.matchMedia("(width <= 650px)")) {
+    if (window.innerWidth <= 650) {
         document.querySelectorAll('.nav-item').forEach(navElement => {
-            navElement.addEventListener('click', (e) => {
-                e.preventDefault()
-                togglemenu()
-                setTimeout(() => { location.href = e.target.href }, 600)
-
-            })
+            navElement.addEventListener('click', enableMobileMenuBehaviour)
         });
+        backdrop.addEventListener('click', (e) => { e.target.classList.contains('pop') && togglemenu() })
     }
+    else {
+        document.querySelectorAll('.nav-item').forEach(navElement => {
+            navElement.removeEventListener('click', enableMobileMenuBehaviour)
+        })
+        backdrop.removeEventListener('click', (e) => { e.target.classList.contains('pop') && togglemenu() })
+    }
+}
+
+function enableMobileMenuBehaviour(e) {
+    e.preventDefault()
+    togglemenu()
+    setTimeout(() => { location.href = e.target.href }, 600)
 }
 
 // GRID ELEMENTS FUNCTIONS
@@ -37,7 +46,7 @@ export function sortEvents(eventsList) {
     });
 }
 
-export function filterEvents(e) {
+export function filterEvents(e = '') {
     if (e.type === 'click') {
         document.querySelector('.active').classList.remove('active')
         e.target.closest('.filter-btn').classList.add('active')
