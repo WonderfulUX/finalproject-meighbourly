@@ -40,7 +40,6 @@ fieldset {
 
 input::placeholder,
 textarea::placeholder {
-  font-size: 14px;
   opacity: .5;
 }
 
@@ -85,8 +84,15 @@ body {
   color: var(--black);
 }
 
-textarea {
+textarea,
+input,
+button,
+select {
   font-family: "Afacad", sans-serif;
+  font-size: 16px;
+}
+
+textarea {
   resize: vertical;
 }
 
@@ -185,7 +191,6 @@ h3 {
 #search {
   width: 400px;
   padding: 10px;
-  font-size: 16px;
   border: var(--border);
   position: relative;
 }
@@ -277,13 +282,11 @@ h3 {
 }
 
 .event-meta {
-  font-size: 16px;
   margin-bottom: 8px;
   opacity: .7;
 }
 
 .event-desc {
-  font-size: 16px;
   height: 80px;
   overflow: hidden;
 }
@@ -326,7 +329,6 @@ h3 {
   width: 500px;
   padding: 10px;
   margin-bottom: 12px;
-  font-size: 16px;
   border: var(--border);
 }
 
@@ -335,7 +337,6 @@ h3 {
   color: var(--white);
   border: none;
   padding: 12px 24px;
-  font-size: 16px;
   cursor: pointer;
   transition: background-color .15s linear;
 }
@@ -358,7 +359,6 @@ h3 {
   line-height: 24px;
   opacity: 0;
   z-index: 5;
-  font-size: 16px;
   box-shadow: 0 0 4px #00000015;
   max-width: 98vw;
 }
@@ -423,10 +423,6 @@ h3 {
   opacity: 1;
 }
 
-#recent-list li {
-  font-size: 16px;
-}
-
 #about {
   padding: 24px;
   background: hsl(from var(--theme) h s l / 10%);
@@ -471,7 +467,18 @@ h3 {
 
 }
 
-.no-rsvps.dnone {
+.empty-rsvp,
+.empty-state {
+  text-align: center;
+  font-size: 20px;
+}
+
+.empty-state {
+  height: 30vh;
+  align-content: center;
+}
+
+.dnone {
   display: none;
 }
 

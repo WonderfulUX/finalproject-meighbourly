@@ -7,7 +7,11 @@ import {
     sendToLocalStorage,
     validInputs,
     showAlert,
-    filterEvents
+    filterEvents,
+    showEmptyState,
+    removeEmptyState,
+    removeEmptyRSVPmessage,
+    showEmptyRSVPmessage
 } from './utilityFnc.js'
 import { loadEvents } from '../app.js';
 
@@ -20,6 +24,11 @@ export function renderEvents(list) {
     feedEventContainer(eventsCtn, list)
     setImageLinks(list)
     addGridCardsClickEvent()
+    list.length === 0 ? showEmptyState() : removeEmptyState()
+
+    getFromLocalStorage('rsvps') && getFromLocalStorage('rsvps').length === 0 ?
+        showEmptyRSVPmessage() :
+        removeEmptyRSVPmessage()
 }
 
 export function renderRsvps() {

@@ -193,3 +193,27 @@ export function getFromLocalStorage(label) {
 export function sendToLocalStorage(label, data) {
     localStorage.setItem(label, JSON.stringify(data))
 }
+
+export function showEmptyState() {
+    const category = document.querySelector('.active').getAttribute('data-category')
+    const textSearch = document.querySelector('#search').value
+    document.querySelector('.empty-state').innerHTML = `😐 Sorry, there are no results 
+                                                        ${textSearch !== '' ? `for the keyword "<strong>${textSearch}</strong>"` : ''}
+                                                        ${category !== 'all' ? `in the category "<strong>${category}</strong>"` : ''}
+                                                         `
+    document.querySelector('.empty-state').classList.remove('dnone')
+}
+
+export function removeEmptyState() {
+    document.querySelector('.empty-state').classList.add('dnone')
+    document.querySelector('.empty-state').innerHTML = ''
+}
+
+export function showEmptyRSVPmessage() {
+    document.querySelector('.empty-rsvp').innerHTML = `😑 You've removed all your RSVPs`
+    document.querySelector('.empty-rsvp').classList.remove('dnone')
+}
+export function removeEmptyRSVPmessage() {
+    document.querySelector('.empty-rsvp').classList.add('dnone')
+    document.querySelector('.empty-rsvp').innerHTML = ''
+}
