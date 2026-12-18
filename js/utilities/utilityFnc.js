@@ -136,7 +136,7 @@ export function feedEventContainer(eventGrid, eventArray) {
                 ${ev.location}
             </div>
             <div class="event-category meta">
-                <img src="" class="meta-icon icon${ev.id}" alt="" />
+                <img width="24" height="24" src="" class="meta-icon icon${ev.id}" alt="" />
                 ${ev.category}
             </div>
         </div>

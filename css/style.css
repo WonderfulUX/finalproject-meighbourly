@@ -464,7 +464,7 @@ h3 {
 }
 
 .no-rsvps {
-  color: var(--rsvp-color);
+  color: var(--dark-orange);
   background: var(--rsvp-bg);
   padding: 20px;
   border-left: 4px solid;

@@ -33,9 +33,9 @@ at commit :
 
 | Metric         | Lighthouse    |
 | -------------  |:-------------:|
-| Performance    | 98            |
+| Performance    | 99            |
 | Accessibilty   | 100           |
-| Best practices | 96            |
+| Best practices | 100           |
 | SEO            | 100           |
 
 
