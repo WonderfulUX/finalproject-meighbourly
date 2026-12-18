@@ -117,8 +117,8 @@ export function feedEventContainer(eventGrid, eventArray) {
         if (document.querySelector('.filter-btn.active').getAttribute('data-category'))
             eventGrid.innerHTML += `
       <article class="card">
-        <a class="rsvp-card-link ${ev.spotsLeft < 10 ? 'low' : ''} ${status === 'Full' ? 'full' : ''}" ${status !== 'Full' ? 'href="#rsvp"' : ''} data-id="${ev.id}">
-          <img src"" loading="lazy" class="event-img img${ev.id}" alt="${ev.title} with Neighbourly community in Toronto"/>
+        <a class="rsvp-card-link ${ev.spotsLeft < 10 ? 'low' : ''} ${status === 'Full' ? 'full' : ''}" href="#rsvp" data-id="${ev.id}">
+          <img src"" width="750" height="auto" loading="lazy" class="event-img img${ev.id}" alt="${ev.title} with Neighbourly community in Toronto"/>
           <h3>${ev.title}</h3>
           <div class="event-meta"> 
             <div class="event-date meta">

@@ -3,13 +3,13 @@
 This project is a local platform showing the events board for a community centre.
 
 ## Get started 
-1. Clone the project with the command
+1. Open your terminal in a folder of your choice and clone the project with the command
 > git clone https://github.com/WonderfulUX/finalproject-meighbourly.git
 
 2. Get inside of the project folder
 > cd finalproject-meighbourly
 
-3. Open the websit with the live server extension
+3. Open the website with the live server extension
 > cd finalproject-meighbourly
 
 > [!NOTE]  
@@ -33,18 +33,17 @@ at commit :
 
 | Metric         | Lighthouse    |
 | -------------  |:-------------:|
-| Performance    | 97            |
-| Accessibilty   | 94            |
+| Performance    | 98            |
+| Accessibilty   | 100           |
 | Best practices | 96            |
-| SEO            | 91            |
+| SEO            | 100           |
 
 
 ## Decision log
-+ Add all utilities functions in a /utilities/utilityFnc.js file
-+ Improve the js logic to get an intuitive experience setting up other variables in the localStorage like firstConnect and userAvailableEvents
-+ Improve the visual look of the app 
++ Separate the main js file into 3, the app.js showing the main events and actions, the logic.js showing more complex logic for actions that require UI rerendering, and the uilityFnc.js that has all the remaining functions
++ Create an app ready to use with an improve visual and a real app logic showing empty states, rerendering UI accordingly,  
 
 ## Challenges & solutions
 + Moving all unnecessary functions to the utility function got me to be mindful of the execution workflow. The async functions could not be in the utility document, also I had to change the functions definitions to have all my functions working properly. After moving evrything there was a lot of things not working anymore so I went step by step to debug and fix everything
 + I came across an issue that prevent js code to inject untrusted HTML via the innerHTML property. I couldn't understand right away how to use this new feature so I created a dedicated function to dynamically update card image src attribute as a workaround
-+ Also, the sequence of events, since the interface could be very interactive, adding and removing rsvps, with rerendering of the UI, the JS code could be optimized even more to have a clear vision of whatit's doing
++ I implemented more functions to improve the js logic readability.

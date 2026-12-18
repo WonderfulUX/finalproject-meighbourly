@@ -11,7 +11,7 @@
   --white: #FFF;
   --black: #333;
   --yellow: hsl(45, 96%, 60%);
-  --dark-orange: #cc8500;
+  --dark-orange: #996300;
   --red: #cc0000;
   --bg: #f1f9f6;
   --card-bg: #f5f5f5;
@@ -22,6 +22,11 @@
   --rsvp-bg: hsl(from var(--yellow) h s l / 10%);
   --full-bg: hsl(from var(--red) h s l / 5%);
   --success: green;
+}
+
+*::selection {
+  color: var(--white);
+  background: var(--theme);
 }
 
 html {
