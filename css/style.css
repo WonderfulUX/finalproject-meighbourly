@@ -41,7 +41,6 @@ fieldset {
 input::placeholder,
 textarea::placeholder {
   font-size: 14px;
-  font-style: italic;
   opacity: .5;
 }
 
@@ -180,6 +179,7 @@ h2 {
   padding: 10px;
   font-size: 16px;
   border: var(--border);
+  position: relative;
 }
 
 #filters {
@@ -336,26 +336,64 @@ h2 {
   background: var(--black);
 }
 
-.success,
-.error {
+.success-alert,
+.cancel-alert,
+.error-alert {
   padding: 10px 30px 10px 20px;
   position: fixed;
   top: 20px;
-  right: 0;
-  translate: 110% 0;
-  transition: translate .8s cubic-bezier(0.075, 0.82, 0.165, 1);
-  border-radius: 10px 0 0 10px;
+  left: 50%;
+  translate: -50% -150%;
+  transition: translate .8s cubic-bezier(0.075, 0.82, 0.165, 1), opacity .8s cubic-bezier(0.075, 0.82, 0.165, 1);
+  border-radius: 10px;
+  text-align: center;
+  line-height: 24px;
+  opacity: 0;
   z-index: 5;
   font-size: 14px;
+  box-shadow: 0 0 4px #00000015;
+  max-width: 98vw;
 }
 
-.success {
-  background-color: lightgreen;
+.success-alert {
+  background-color: #b3ffb3;
   color: var(--theme);
+  border: 2px solid hsl(from var(--theme) h s l / 10%);
 }
 
-.error {
+.error-alert {
   background-color: #ffcccc;
+  color: var(--red);
+  border: 2px solid hsl(from var(--red) h s l / 10%);
+}
+
+.cancel-alert {
+  background-color: #ffedcc;
+  color: var(--dark-orange);
+  border: 2px solid hsl(from var(--dark-orange) h s l / 10%);
+}
+
+
+.alert-icon {
+  display: inline-block;
+  width: 20px;
+  line-height: 20px;
+  align-content: center;
+  text-align: center;
+  color: var(--white);
+  border-radius: 50%;
+}
+
+.validate-icon {
+  background-color: var(--theme);
+}
+
+.cancel-icon {
+  background-color: var(--dark-orange);
+}
+
+.error-icon {
+  background-color: none;
   color: var(--red);
 }
 
@@ -370,9 +408,11 @@ h2 {
 }
 
 
-.success.slideIn,
-.error.slideIn {
-  translate: 0 0;
+.success-alert.slideIn,
+.cancel-alert.slideIn,
+.error-alert.slideIn {
+  translate: -50% 0;
+  opacity: 1;
 }
 
 #recent-list li {
@@ -548,6 +588,8 @@ h2 {
 
 }
 
+
+
 @media screen and (max-width:650px) {
   #menu-toggle {
     display: unset;
@@ -656,5 +698,15 @@ h2 {
 
   #hero {
     height: 250px;
+  }
+}
+
+@media screen and (max-width:400px) {
+
+  .success-alert,
+  .cancel-alert,
+  .error-alert {
+    width: 360px;
+    max-width: 96%;
   }
 }

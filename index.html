@@ -40,7 +40,7 @@
     <div class="container">
       <section id="events-container">
         <h2>Upcoming Events</h2>
-        <input type="text" id="search" placeholder="Search events">
+        <input type="text" id="search" placeholder="🔍︎ Search events">
         <div id="filters">
           <button class="filter-btn active" data-category="all">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -84,7 +84,7 @@
         <form id="rsvp-form">
           <fieldset>
             <label for="name">Your name</label>
-            <input type="text" id="name" placeholder="John Smith" required autocomplete="name">
+            <input type="text" id="name" placeholder="John Smith" required autocomplete="name" minlength="3">
           </fieldset>
           <fieldset>
             <label for="email">Email</label>
@@ -100,8 +100,9 @@
           </fieldset>
           <button type="submit" class="submit">Send RSVP</button>
         </form>
-        <div id="success" class="success"></div>
-        <div id="error" class="error"></div>
+        <div id="success" class="success-alert"></div>
+        <div id="error" class="error-alert"></div>
+        <div id="cancel" class="cancel-alert"></div>
       </section>
 
       <section id="recent">

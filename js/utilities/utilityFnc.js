@@ -1,55 +1,103 @@
-import { loadEvents } from "../app.js";
-
+import { checkCategoryFiltering, renderEvents } from "./logic.js";
 // ELEMENTS
-const eventsCtn = document.getElementById('events');
 const select = document.getElementById('eventSelect');
 const nav = document.querySelector('nav')
 
-//MOBILE NAV FUNCTIONS
-function togglemenu() {
+// ELEMENTS
+export function togglemenu() {
     const backdrop = document.querySelector('.nav-backdrop')
     document.body.classList.toggle('locked')
     if (backdrop.classList.contains('pop')) {
         nav.classList.remove('slideIn')
-        setTimeout(() => {
-            backdrop.classList.remove('pop')
-        }, 300)
+        setTimeout(() => { backdrop.classList.remove('pop') }, 300)
     }
     else {
         backdrop.classList.add('pop')
-        setTimeout(() => {
-            nav.classList.add('slideIn')
-        }, 100)
+        setTimeout(() => { nav.classList.add('slideIn') }, 100)
     }
 }
-function handleMobileNavigationClicks() {
+export function handleMobileNavigationClicks() {
     if (window.matchMedia("(width <= 650px)")) {
         document.querySelectorAll('.nav-item').forEach(navElement => {
             navElement.addEventListener('click', (e) => {
                 e.preventDefault()
                 togglemenu()
-                setTimeout(() => {
-                    location.href = e.target.href
-                }, 600)
+                setTimeout(() => { location.href = e.target.href }, 600)
 
             })
         });
     }
 }
 
-
-// INIT FUNCTIONS
-function sortEvents(eventsList) {
+// GRID ELEMENTS FUNCTIONS
+export function sortEvents(eventsList) {
     eventsList.sort(function (a, b) {
         if (a.date > b.date) return 1;
         return -1;
     });
 }
 
-function renderEvents(list) {
-    eventsCtn.innerHTML = '';
-    for (let i = 0; i < list.length; i++) {
-        let ev = list[i];
+export function filterEvents(e) {
+    if (e.type === 'click') {
+        document.querySelector('.active').classList.remove('active')
+        e.target.closest('.filter-btn').classList.add('active')
+    }
+    let { results, category } = filterByCategory()
+    results = filterBySearchInput(results, category)
+    sortEvents(results);
+    renderEvents(results);
+}
+
+function filterByCategory() {
+    const category = document.querySelector('.active').getAttribute('data-category')
+    let eventsList = getFromLocalStorage('userAvailableEvents')
+    let results = [];
+    if (category === 'all') {
+        results = eventsList
+    }
+    else {
+        for (let i = 0; i < eventsList.length; i++) {
+            if (eventsList[i].category == category) {
+                results.push(eventsList[i]);
+            }
+        }
+    }
+    return { results, category }
+}
+
+function filterBySearchInput(eventsArray, appliedFilter) {
+    let term = document.querySelector('#search').value;
+    let results = [];
+    for (let i = 0; i < eventsArray.length; i++) {
+        if (eventsArray[i].title.toLowerCase().includes(term.toLowerCase())) {
+            if (appliedFilter === 'all') {
+                results.push(eventsArray[i]);
+            }
+            else {
+                eventsArray[i].category === appliedFilter && results.push(eventsArray[i]);
+            }
+        }
+    }
+    return results
+}
+
+
+export function showAlert(label, fieldName = '', event = '', name = '') {
+    const messages = {
+        success: `<span class="alert-icon validate-icon">✓</span>  Thanks ${name} !<br>Your RSVP is confirmed for <strong>${event.title}</strong>`,
+        error: `<span class="alert-icon error-icon">⃠</span> The value you have entered for <strong>${fieldName}</strong> is incorrect<br>Please verify your input`,
+        cancel: `<span class="alert-icon cancel-icon">✖</span> Your RSVP has been removed for <strong>${event.title}</strong>`
+    }
+
+    document.querySelector(`.slideIn`) && document.querySelector(`.slideIn`).classList.remove('slideIn')
+    document.querySelector(`.${label}-alert`).innerHTML = messages[label]
+    setTimeout(() => document.querySelector(`.${label}-alert`).classList.add('slideIn'), 300)
+    setTimeout(() => document.querySelector(`.${label}-alert`).classList.remove('slideIn'), 3000)
+}
+
+export function feedEventContainer(eventGrid, eventArray) {
+    for (let i = 0; i < eventArray.length; i++) {
+        let ev = eventArray[i];
         let status;
         if (ev.spotsLeft === 0) {
             status = 'Full';
@@ -58,7 +106,7 @@ function renderEvents(list) {
         }
         const formattedDate = new Date(ev.date).toDateString()
         if (document.querySelector('.filter-btn.active').getAttribute('data-category'))
-            eventsCtn.innerHTML += `
+            eventGrid.innerHTML += `
       <article class="card">
         <a class="rsvp-card-link ${ev.spotsLeft < 10 ? 'low' : ''} ${status === 'Full' ? 'full' : ''}" ${status !== 'Full' ? 'href="#rsvp"' : ''} data-id="${ev.id}">
           <img src"" loading="lazy" class="event-img img${ev.id}" alt="${ev.title} with Neighbourly community in Toronto"/>
@@ -90,47 +138,20 @@ function renderEvents(list) {
       </article>
     `;
     }
-    setImageslinks(list)
-    addCardEvents()
 }
-
-function setImageslinks(events) {
+// dynamic link injection in innerHTML workaround
+export function setImageLinks(events) {
     events.forEach(event => {
         document.querySelector(`.img${event.id}`).setAttribute('src', `${event.image}`)
         document.querySelector(`.icon${event.id}`).setAttribute('src', `${event.icon}`)
     })
 }
 
-function renderRecentEvents() {
-    const rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];
-    let list = document.getElementById('recent-list');
-    list.innerHTML = '';
-    for (let i = 0; i < rsvps.length; i++) {
-        list.innerHTML += '<li class="rsvp-card" data-id="' + rsvps[i].id + '"> <span><strong>' + rsvps[i].name + '</strong> is going to <strong>' + rsvps[i].event + '</strong> on <strong>' + new Date(rsvps[i].date).toDateString() + '</strong></span><button class="cancel">Cancel RSVP</button></li>';
-    }
-
-    if (document.querySelector('.rsvp-card')) document.querySelector('.no-rsvps').classList.add('dnone')
-    else document.querySelector('.no-rsvps').classList.remove('dnone')
-    setTimeout(() => {
-        document.querySelector('#success').classList.remove('slideIn')
-    }, 5000)
-
-    rsvps.forEach(rsvp => createCancelEvent(rsvp.id))
-}
-
-function fillEventSelect(events) {
-    select.innerHTML = ''
-    for (let i = 0; i < events.length; i++) {
-        if (events[i].spotsLeft !== 0) select.innerHTML += '<option value="' + events[i].id + '">' + events[i].title + '</option>';
-    }
-}
-
-// utilities
 function updateSelectValue(id) {
     select.value = id;
 }
 
-function addCardEvents() {
+export function addGridCardsClickEvent() {
     const cardLinks = document.querySelectorAll('.rsvp-card-link')
     cardLinks.forEach(cardLink => {
         cardLink.addEventListener('click', (e) => {
@@ -140,49 +161,7 @@ function addCardEvents() {
     })
 }
 
-function handleSubmission(e) {
-    e.preventDefault()
-    if (!validateInputs()) return
-
-    const userRsvps = JSON.parse(localStorage.getItem('rsvps')) || []
-    const eventsArray = JSON.parse(localStorage.getItem('userAvailableEvents'))
-
-    let name = document.getElementById('name').value;
-    let email = document.getElementById('email').value;
-    let eventId = document.getElementById('eventSelect').value;
-
-    let ev;
-    for (let i = 0; i < eventsArray.length; i++) {
-        if (eventsArray[i].id == eventId) ev = eventsArray[i];
-    }
-
-    userRsvps.push({ name: name, email: email, event: ev.title, date: ev.date, id: ev.id });
-    localStorage.setItem('rsvps', JSON.stringify(userRsvps));
-
-    document.getElementById('success').innerHTML = '✓  Thanks ' + name + ', your RSVP is confirmed';
-    setTimeout(() => {
-        document.querySelector('#success').classList.add('slideIn')
-    }
-        , 300)
-    let rsvpEventsList = eventsArray.filter(event => event.title !== ev.title)
-
-    localStorage.setItem('userAvailableEvents', JSON.stringify(rsvpEventsList))
-
-    const activeCategory = document.querySelector('.filter-btn.active').getAttribute('data-category')
-    if (activeCategory !== 'all') {
-        filterByCategory(activeCategory)
-    }
-    else {
-        sortEvents(rsvpEventsList);
-        renderEvents(rsvpEventsList);
-    }
-    fillEventSelect(rsvpEventsList)
-    renderRecentEvents();
-    document.querySelector('#search').value = ''
-    // document.querySelector('.rsvp-card') && createCancelEvent(ev.id)
-}
-
-function validateInputs() {
+export function validInputs() {
     let nameInput = document.getElementById('name').value;
     if (nameInput.includes('script') || nameInput.includes('<') || nameInput.includes('>')) sendError('name')
     let emailInput = document.getElementById('email').value;
@@ -194,78 +173,14 @@ function validateInputs() {
 
 function sendError(label) {
     document.querySelector(`input[id="${label}"]`).classList.add('invalid')
-    document.querySelector('.error').textContent = `The ${label} value is incorrect`
-    document.querySelector('.error').classList.add('slideIn')
-    setTimeout(() => {
-        document.querySelector('.error').classList.remove('slideIn')
-    }
-        , 5000)
+    showAlert('error', label)
+    document.querySelector('.error-alert').classList.add('slideIn')
+    setTimeout(() => { document.querySelector('.error-alert').classList.remove('slideIn') }, 5000)
 }
 
-// filter events
-function handleSearch(searchInput) {
-    const eventsArray = JSON.parse(localStorage.getItem('userAvailableEvents'))
-    let term = searchInput.value;
-    let results = [];
-    for (let i = 0; i < eventsArray.length; i++) {
-        if (eventsArray[i].title.toLowerCase().includes(term.toLowerCase())) {
-            results.push(eventsArray[i]);
-        }
-    }
-    sortEvents(results);
-    renderEvents(results);
+export function getFromLocalStorage(label) {
+    return JSON.parse(localStorage.getItem(label))
 }
-
-function filterByCategory(category) {
-    const eventsList = JSON.parse(localStorage.getItem('userAvailableEvents'))
-    if (category === 'all') {
-        sortEvents(eventsList);
-        renderEvents(eventsList);
-        return;
-    }
-    let results = [];
-    for (let i = 0; i < eventsList.length; i++) {
-        if (eventsList[i].category == category) {
-            results.push(eventsList[i]);
-        }
-    }
-    sortEvents(results);
-    renderEvents(results);
-}
-
-function createCancelEvent(eventId) {
-    document.querySelector(`.rsvp-card[data-id='${eventId}'] .cancel`).addEventListener('click', () => cancelEvent(`${eventId}`))
-}
-function cancelEvent(eventId) {
-    const allEvents = JSON.parse(localStorage.getItem('allEvents'))
-    const [eventToRestore] = allEvents.filter(event => +event.id === +eventId)
-    let rsvps = JSON.parse(localStorage.getItem('rsvps'))
-    let userAvailableEvents = JSON.parse(localStorage.getItem('userAvailableEvents'))
-
-    document.querySelector(`.rsvp-card[data-id='${eventId}']`).remove()
-    userAvailableEvents.push(eventToRestore)
-    rsvps = rsvps.filter(rsvp => +rsvp.id !== +eventId)
-
-
-    localStorage.setItem('rsvps', JSON.stringify(rsvps))
-    localStorage.setItem('userAvailableEvents', JSON.stringify(userAvailableEvents))
-
-    loadEvents()
-    const activeCategory = document.querySelector('.filter-btn.active').getAttribute('data-category')
-    if (activeCategory !== 'all') {
-        filterByCategory(activeCategory)
-    }
-}
-
-export {
-    handleMobileNavigationClicks,
-    togglemenu,
-    sortEvents,
-    renderEvents,
-    renderRecentEvents,
-    fillEventSelect,
-    addCardEvents,
-    handleSubmission,
-    handleSearch,
-    filterByCategory
+export function sendToLocalStorage(label, data) {
+    localStorage.setItem(label, JSON.stringify(data))
 }
